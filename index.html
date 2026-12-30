@@ -184,6 +184,8 @@ nav button { border-radius: 14px; font-size: 18px; }
   #learn header { grid-column: 1 / -1; padding-inline: 0; }
   #learn-info { margin: 0; }
 }
+#learn .analyze { flex-wrap: wrap; }
+#learn-line { width: 100%; min-width: 0; padding: 8px 12px; }
 /* cburnett pieces by Colin M.L. Burnett (CC BY-SA 3.0 / GPL / BSD), via chessground */
 .p-wp { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg=='); }
 .p-wb { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg=='); }
@@ -908,6 +910,7 @@ Public License instead of this License.  But first, please read
         <button data-mode="learn" class="current">📖 學習</button>
         <button data-mode="practice">♟︎ 練習</button>
       </div>
+      <select id="learn-line" aria-label="選擇變化"></select>
     </div>
     <div class="board-col">
       <div id="learn-board"></div>
@@ -5016,6 +5019,8 @@ try { $('username').value = localStorage.getItem('username') ?? ''; } catch {}
 
 render();
 {
+// 走法與變化名稱取自 lichess-org/chess-openings (CC0)
+const VARIATIONS = {"Italian Game":[{"name":"Two Knights Defense","moves":[["e4","搶佔 Center（中心），同時打開后和白格象的路線。"],["e5","黑方對等爭奪中心。"],["Nf3","Development（出子）並攻擊 e5 兵。"],["Nc6","出馬保護 e5。"],["Bc4","象瞄準 f7，黑方開局最脆弱的格子。"],["Nf6","Development（出子）、攻擊 e4 的兵。"],["Nc3","Development（出子）、支援 e4 的兵。"],["Nxe4","馬吃掉 e4 的兵。"],["Nxe4","Material Gain（得子：吃掉馬）。"],["d5","Fork（雙重攻擊 c4 的象、e4 的馬）、Center Control（控制中心）。"]]},{"name":"Evans Gambit","moves":[["e4","搶佔 Center（中心），同時打開后和白格象的路線。"],["e5","黑方對等爭奪中心。"],["Nf3","Development（出子）並攻擊 e5 兵。"],["Nc6","出馬保護 e5。"],["Bc4","象瞄準 f7，黑方開局最脆弱的格子。"],["Bc5","黑象同樣瞄準 f2。"],["b4","攻擊 c5 的象。"],["Bxb4","Material Gain（得子：吃掉兵）。"],["c3","攻擊 b4 的象。"],["Be7","象調到 e7。"]]},{"name":"Giuoco Pianissimo","moves":[["e4","搶佔 Center（中心），同時打開后和白格象的路線。"],["e5","黑方對等爭奪中心。"],["Nf3","Development（出子）並攻擊 e5 兵。"],["Nc6","出馬保護 e5。"],["Bc4","象瞄準 f7，黑方開局最脆弱的格子。"],["Bc5","黑象同樣瞄準 f2。"],["d3","d 兵推進到 d3，爭取空間。"],["f5","f 兵推進到 f5，爭取空間。"],["Ng5","支援 e4 的兵。"],["f4","f 兵推進到 f4，爭取空間。"]]},{"name":"Hungarian Defense","moves":[["e4","搶佔 Center（中心），同時打開后和白格象的路線。"],["e5","黑方對等爭奪中心。"],["Nf3","Development（出子）並攻擊 e5 兵。"],["Nc6","出馬保護 e5。"],["Bc4","象瞄準 f7，黑方開局最脆弱的格子。"],["Be7","Development（出子）。"],["d4","Center Control（控制中心）。"],["exd4","Trade（兌子）、Center Control（控制中心）。"],["c3","c 兵推進到 c3，爭取空間。"],["Nf6","Development（出子）、攻擊 e4 的兵。"],["e5","Center Control（控制中心）、攻擊 f6 的馬。"],["Ne4","馬調到 e4。"]]},{"name":"Anti-Fried Liver Defense","moves":[["e4","搶佔 Center（中心），同時打開后和白格象的路線。"],["e5","黑方對等爭奪中心。"],["Nf3","Development（出子）並攻擊 e5 兵。"],["Nc6","出馬保護 e5。"],["Bc4","象瞄準 f7，黑方開局最脆弱的格子。"],["h6","h 兵推進到 h6，爭取空間。"]]},{"name":"Scotch Gambit","moves":[["e4","搶佔 Center（中心），同時打開后和白格象的路線。"],["e5","黑方對等爭奪中心。"],["Nf3","Development（出子）並攻擊 e5 兵。"],["Nc6","出馬保護 e5。"],["Bc4","象瞄準 f7，黑方開局最脆弱的格子。"],["Nf6","Development（出子）、攻擊 e4 的兵。"],["d4","Center Control（控制中心）。"],["exd4","Trade（兌子）、Center Control（控制中心）。"],["O-O","Kingside Castling（短易位）。"],["Nxe4","Material Gain（得子：吃掉兵）。"]]}],"London System":[{"name":"Queen's Pawn Game: London System","moves":[["d4","控制 e5，佔住中心。"],["d5","黑方阻止白兵推進。"],["Nf3","Development（出子）。"],["Nf6","Development（出子）。"],["Bf4","Development（出子）。"],["c5","c 兵推進到 c5，爭取空間。"],["e3","支援 d4 的兵。"],["Nc6","Development（出子）。"],["Nbd2","Development（出子）。"],["e6","e 兵推進到 e6，爭取空間。"],["c3","支援 d4 的兵。"]]},{"name":"Queen's Pawn Game: Accelerated London System","moves":[["d4","控制 e5，佔住中心。"],["d5","黑方阻止白兵推進。"],["Bf4","London 的招牌：先把黑格象出到兵鏈外面。"],["c5","c 兵推進到 c5，爭取空間。"],["e4","Center Control（控制中心）。"],["dxe4","Material Gain（得子：吃掉兵）、Center Control（控制中心）。"]]},{"name":"Indian Defense: London System","moves":[["d4","控制 e5，佔住中心。"],["Nf6","Development（出子）。"],["Nf3","Development（出子）。"],["e6","e 兵推進到 e6，爭取空間。"],["Bf4","Development（出子）。"]]},{"name":"Indian Defense: Accelerated London System","moves":[["d4","控制 e5，佔住中心。"],["Nf6","Development（出子）。"],["Bf4","Development（出子）。"]]},{"name":"London System: Poisoned Pawn Variation","moves":[["d4","控制 e5，佔住中心。"],["Nf6","Development（出子）。"],["Nf3","Development（出子）。"],["d5","Center Control（控制中心）。"],["Bf4","Development（出子）。"],["c5","c 兵推進到 c5，爭取空間。"],["e3","支援 d4 的兵。"],["Qb6","攻擊 b2 的兵、支援 c5 的兵。"],["Nc3","Development（出子）。"]]}],"Ruy Lopez":[{"name":"Berlin Defense","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Bb5","攻擊保護 e5 的馬，施加長期壓力。"],["Nf6","Development（出子）、攻擊 e4 的兵。"],["O-O","Kingside Castling（短易位）。"],["Nxe4","Material Gain（得子：吃掉兵）。"],["d4","Center Control（控制中心）。"],["Be7","Development（出子）。"]]},{"name":"Exchange Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Bb5","攻擊保護 e5 的馬，施加長期壓力。"],["a6","Morphy Defense：先問象要去哪。"],["Bxc6","Trade（兌子）。"],["dxc6","Material Gain（得子：吃掉象）。"],["O-O","Kingside Castling（短易位）。"],["Qd6","支援 e5 的兵。"]]},{"name":"Open","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Bb5","攻擊保護 e5 的馬，施加長期壓力。"],["a6","Morphy Defense：先問象要去哪。"],["Ba4","退象但保持對 c6 的壓力。"],["Nf6","出子並攻擊 e4。"],["O-O","先易位；e4 可以之後再保護。"],["Nxe4","Material Gain（得子：吃掉兵）。"]]},{"name":"Schliemann Defense","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Bb5","攻擊保護 e5 的馬，施加長期壓力。"],["f5","攻擊 e4 的兵。"],["Nc3","Development（出子）、支援 e4 的兵。"],["fxe4","Trade（兌子）、Center Control（控制中心）。"],["Nxe4","Material Gain（得子：吃掉兵）。"],["Be7","Development（出子）。"]]},{"name":"Steinitz Defense","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Bb5","攻擊保護 e5 的馬，施加長期壓力。"],["d6","支援 e5 的兵。"],["d4","Center Control（控制中心）。"],["Bd7","Development（出子）、支援 c6 的馬。"],["Nc3","Development（出子）。"],["Nf6","Development（出子）。"],["Bxc6","Trade（兌子）、支援 e4 的兵。"]]},{"name":"Classical Defense","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Bb5","攻擊保護 e5 的馬，施加長期壓力。"],["Bc5","Development（出子）。"],["c3","c 兵推進到 c3，爭取空間。"],["Qe7","支援 e5 的兵。"]]}],"Queen's Gambit Declined":[{"name":"Exchange Variation","moves":[["d4","佔中心。"],["Nf6","Development（出子）。"],["c4","c 兵推進到 c4，爭取空間。"],["e6","e 兵推進到 e6，爭取空間。"],["Nc3","Development（出子）。"],["d5","Center Control（控制中心）、攻擊 c4 的兵。"],["cxd5","Trade（兌子）、Center Control（控制中心）。"],["exd5","Trade（兌子）、Center Control（控制中心）。"],["Bg5","Relative Pin（相對牽制 f6 的馬）、Development（出子）。"],["c6","支援 d5 的兵。"]]},{"name":"Chigorin Defense","moves":[["d4","佔中心。"],["d5","黑方對等回應。"],["c4","Queen's Gambit：用側兵引誘黑方放棄中心。"],["Nc6","Development（出子）。"],["cxd5","Trade（兌子）、Center Control（控制中心）。"],["Qxd5","Material Gain（得子：吃掉兵）。"],["e3","支援 d4 的兵。"],["e5","Center Control（控制中心）。"],["Nc3","Development（出子）、攻擊 d5 的后、支援 a2 的兵。"],["Bb4","Absolute Pin（絕對牽制 c3 的馬）、Development（出子）。"],["Bd2","Development（出子）、支援 c3 的馬。"],["Bxc3","Trade（兌子）。"],["Bxc3","Material Gain（得子：吃掉象）、支援 d4 的兵。"],["exd4","Trade（兌子）、Center Control（控制中心）。"],["Ne2","Development（出子）、支援 c3 的象。"]]},{"name":"Albin Countergambit","moves":[["d4","佔中心。"],["d5","黑方對等回應。"],["c4","Queen's Gambit：用側兵引誘黑方放棄中心。"],["e5","Center Control（控制中心）。"],["dxe5","Material Gain（得子：吃掉兵）、Center Control（控制中心）。"],["d4","Center Control（控制中心）。"],["Nf3","Development（出子）。"],["Nc6","Development（出子）、支援 d4 的兵。"],["Nbd2","Development（出子）。"],["Qe7","后調到 e7。"]]},{"name":"Tarrasch Defense","moves":[["d4","佔中心。"],["d5","黑方對等回應。"],["c4","Queen's Gambit：用側兵引誘黑方放棄中心。"],["e6","拒絕棄兵，穩固 d5。"],["Nc3","出子並對 d5 加壓。"],["c5","c 兵推進到 c5，爭取空間。"],["cxd5","Trade（兌子）、Center Control（控制中心）。"],["exd5","Trade（兌子）、Center Control（控制中心）。"],["Nf3","Development（出子）、支援 d4 的兵。"],["Nc6","Development（出子）。"],["Bg5","Development（出子）、攻擊 d8 的后。"],["Be7","Development（出子）、支援 c5 的兵。"]]},{"name":"Cambridge Springs Defense","moves":[["d4","佔中心。"],["d5","黑方對等回應。"],["c4","Queen's Gambit：用側兵引誘黑方放棄中心。"],["c6","支援 d5 的兵。"],["Nf3","Development（出子）。"],["Nf6","Development（出子）、支援 d5 的兵。"],["Nc3","Development（出子）。"],["e6","支援 d5 的兵。"],["Bg5","Relative Pin（相對牽制 f6 的馬）、Development（出子）。"],["Nbd7","Development（出子）、支援 f6 的馬。"],["e3","e 兵推進到 e3，爭取空間。"],["Qa5","Absolute Pin（絕對牽制 c3 的馬）、支援 d5 的兵。"]]},{"name":"Semi-Slav","moves":[["d4","佔中心。"],["d5","黑方對等回應。"],["c4","Queen's Gambit：用側兵引誘黑方放棄中心。"],["e6","拒絕棄兵，穩固 d5。"],["Nc3","出子並對 d5 加壓。"],["c6","支援 d5 的兵。"],["Nf3","Development（出子）。"],["dxc4","Material Gain（得子：吃掉兵）。"],["a4","a 兵推進到 a4，爭取空間。"],["Bb4","Absolute Pin（絕對牽制 c3 的馬）、Development（出子）。"],["e3","支援 d4 的兵。"],["b5","支援 c4 的兵。"],["Bd2","Development（出子）、支援 c3 的馬。"],["a5","a 兵推進到 a5，爭取空間。"]]}],"Caro-Kann Defense":[{"name":"Advance Variation","moves":[["e4","白方佔中心。"],["c6","準備 d5，而且不會擋住白格象。"],["d4","白方建立雙兵中心。"],["d5","直接挑戰 e4。"],["e5","Center Control（控制中心）。"],["Bf5","Development（出子）。"],["Nc3","Development（出子）。"],["e6","支援 d5 的兵。"],["g4","攻擊 f5 的象。"],["Bg6","象調到 g6。"],["Nge2","Development（出子）。"],["c5","c 兵推進到 c5，爭取空間。"],["h4","h 兵推進到 h4，爭取空間。"]]},{"name":"Exchange Variation","moves":[["e4","白方佔中心。"],["c6","準備 d5，而且不會擋住白格象。"],["d4","白方建立雙兵中心。"],["d5","直接挑戰 e4。"],["exd5","Trade（兌子）、Center Control（控制中心）。"],["cxd5","Material Gain（得子：吃掉兵）、Center Control（控制中心）。"],["Bd3","Development（出子）。"],["Nc6","Development（出子）、攻擊 d4 的兵。"],["c3","支援 d4 的兵。"],["Nf6","Development（出子）、支援 h7 的兵。"],["Bf4","Development（出子）。"]]},{"name":"Panov Attack","moves":[["e4","白方佔中心。"],["c6","準備 d5，而且不會擋住白格象。"],["d4","白方建立雙兵中心。"],["d5","直接挑戰 e4。"],["exd5","Trade（兌子）、Center Control（控制中心）。"],["cxd5","Material Gain（得子：吃掉兵）、Center Control（控制中心）。"],["c4","c 兵推進到 c4，爭取空間。"],["Nf6","Development（出子）、支援 d5 的兵。"],["Nc3","Development（出子）。"],["Nc6","Development（出子）。"]]},{"name":"Two Knights Attack","moves":[["e4","白方佔中心。"],["c6","準備 d5，而且不會擋住白格象。"],["Nc3","Development（出子）。"],["d5","Center Control（控制中心）。"],["Nf3","Development（出子）。"],["Bg4","Relative Pin（相對牽制 f3 的馬）、Development（出子）。"],["h3","攻擊 g4 的象。"],["Bxf3","Trade（兌子）。"]]},{"name":"Maróczy Variation","moves":[["e4","白方佔中心。"],["c6","準備 d5，而且不會擋住白格象。"],["d4","白方建立雙兵中心。"],["d5","直接挑戰 e4。"],["f3","支援 e4 的兵。"],["dxe4","Trade（兌子）、Center Control（控制中心）。"],["fxe4","Material Gain（得子：吃掉兵）、Center Control（控制中心）。"],["e5","Center Control（控制中心）。"],["Nf3","Development（出子）、攻擊 e5 的兵、支援 d4 的兵。"],["exd4","Trade（兌子）、Center Control（控制中心）。"],["Bc4","Development（出子）。"]]}],"Sicilian Najdorf":[{"name":"English Attack","moves":[["e4","白方佔中心。"],["c5","用側兵爭奪 d4，製造不對稱局面。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","白方打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","出子並攻擊 e4。"],["Nc3","保護 e4。"],["a6","Najdorf：阻止白子到 b5，準備 e5 或 b5。"],["Be3","Development（出子）。"]]},{"name":"Opocensky Variation","moves":[["e4","白方佔中心。"],["c5","用側兵爭奪 d4，製造不對稱局面。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","白方打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","出子並攻擊 e4。"],["Nc3","保護 e4。"],["a6","Najdorf：阻止白子到 b5，準備 e5 或 b5。"],["Be2","Development（出子）。"]]},{"name":"Lipnitsky Attack","moves":[["e4","白方佔中心。"],["c5","用側兵爭奪 d4，製造不對稱局面。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","白方打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","出子並攻擊 e4。"],["Nc3","保護 e4。"],["a6","Najdorf：阻止白子到 b5，準備 e5 或 b5。"],["Bc4","Development（出子）。"]]},{"name":"Adams Attack","moves":[["e4","白方佔中心。"],["c5","用側兵爭奪 d4，製造不對稱局面。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","白方打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","出子並攻擊 e4。"],["Nc3","保護 e4。"],["a6","Najdorf：阻止白子到 b5，準備 e5 或 b5。"],["h3","h 兵推進到 h3，爭取空間。"]]},{"name":"Poisoned Pawn Variation","moves":[["e4","白方佔中心。"],["c5","用側兵爭奪 d4，製造不對稱局面。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","白方打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","出子並攻擊 e4。"],["Nc3","保護 e4。"],["a6","Najdorf：阻止白子到 b5，準備 e5 或 b5。"],["Bg5","Development（出子）。"],["e6","e 兵推進到 e6，爭取空間。"],["f4","f 兵推進到 f4，爭取空間。"],["Qb6","攻擊 b2 的兵、支援 a6 的兵。"]]}],"French Defense":[{"name":"Winawer Variation","moves":[["e4","白方佔中心。"],["e6","穩固地準備 d5。"],["d4","雙兵中心。"],["d5","挑戰 e4。"],["Nc3","Development（出子）、支援 e4 的兵。"],["Bb4","Absolute Pin（絕對牽制 c3 的馬）、Development（出子）。"],["Ne2","Development（出子）、支援 c3 的馬。"],["dxe4","Trade（兌子）、Center Control（控制中心）。"],["a3","攻擊 b4 的象。"],["Bxc3","Check（將軍）、Trade（兌子）。"]]},{"name":"Tarrasch Variation","moves":[["e4","白方佔中心。"],["e6","穩固地準備 d5。"],["d4","雙兵中心。"],["d5","挑戰 e4。"],["Nd2","Development（出子）、支援 e4 的兵。"],["Nc6","Development（出子）、攻擊 d4 的兵。"],["c3","支援 d4 的兵。"],["dxe4","Trade（兌子）、Center Control（控制中心）。"],["Nxe4","Material Gain（得子：吃掉兵）。"],["e5","Center Control（控制中心）。"]]},{"name":"Classical Variation","moves":[["e4","白方佔中心。"],["e6","穩固地準備 d5。"],["d4","雙兵中心。"],["d5","挑戰 e4。"],["Nc3","Development（出子）、支援 e4 的兵。"],["Nf6","Development（出子）、支援 d5 的兵。"],["Bg5","Relative Pin（相對牽制 f6 的馬）、Development（出子）。"],["dxe4","Trade（兌子）、Center Control（控制中心）。"],["Nxe4","馬吃掉 e4 的兵。"],["Be7","Development（出子）、支援 f6 的馬。"]]},{"name":"Exchange Variation","moves":[["e4","白方佔中心。"],["e6","穩固地準備 d5。"],["d4","雙兵中心。"],["d5","挑戰 e4。"],["exd5","Trade（兌子）、Center Control（控制中心）。"],["exd5","Material Gain（得子：吃掉兵）、Center Control（控制中心）。"],["Nc3","Development（出子）。"],["Nf6","Development（出子）、支援 d5 的兵。"],["Bg5","Relative Pin（相對牽制 f6 的馬）、Development（出子）。"],["Nc6","Development（出子）。"]]},{"name":"King's Indian Attack","moves":[["e4","白方佔中心。"],["e6","穩固地準備 d5。"],["d3","d 兵推進到 d3，爭取空間。"],["f5","f 兵推進到 f5，爭取空間。"]]}],"King's Indian Defense":[{"name":"Fianchetto Variation","moves":[["d4","白方佔中心。"],["Nf6","出馬阻止 e4。"],["c4","白方擴張空間。"],["g6","準備 Fianchetto（側翼出象）。"],["Nf3","Development（出子）。"],["Bg7","Fianchetto（側翼出象）。"],["g3","g 兵推進到 g3，爭取空間。"],["c5","c 兵推進到 c5，爭取空間。"],["Bg2","Fianchetto（側翼出象）。"],["Qa5","Check（將軍）、支援 c5 的兵。"]]},{"name":"Sämisch Variation","moves":[["d4","白方佔中心。"],["Nf6","出馬阻止 e4。"],["c4","白方擴張空間。"],["g6","準備 Fianchetto（側翼出象）。"],["Nc3","白方準備 e4。"],["Bg7","象控制長斜線。"],["e4","白方建立龐大中心，黑方之後反擊它。"],["d6","阻止 e5，準備自己的 e5。"],["f3","支援 e4 的兵。"],["O-O","Kingside Castling（短易位）。"]]},{"name":"Averbakh Variation","moves":[["d4","白方佔中心。"],["Nf6","出馬阻止 e4。"],["c4","白方擴張空間。"],["g6","準備 Fianchetto（側翼出象）。"],["Nc3","白方準備 e4。"],["Bg7","象控制長斜線。"],["e4","白方建立龐大中心，黑方之後反擊它。"],["d6","阻止 e5，準備自己的 e5。"],["Be2","Development（出子）。"],["O-O","Kingside Castling（短易位）。"],["Bg5","Development（出子）。"]]},{"name":"Four Pawns Attack","moves":[["d4","白方佔中心。"],["Nf6","出馬阻止 e4。"],["c4","白方擴張空間。"],["g6","準備 Fianchetto（側翼出象）。"],["Nc3","白方準備 e4。"],["Bg7","象控制長斜線。"],["e4","白方建立龐大中心，黑方之後反擊它。"],["d6","阻止 e5，準備自己的 e5。"],["f4","f 兵推進到 f4，爭取空間。"],["Na6","Development（出子）。"]]},{"name":"Petrosian Variation","moves":[["d4","白方佔中心。"],["Nf6","出馬阻止 e4。"],["c4","白方擴張空間。"],["g6","準備 Fianchetto（側翼出象）。"],["Nc3","白方準備 e4。"],["Bg7","象控制長斜線。"],["e4","白方建立龐大中心，黑方之後反擊它。"],["d6","阻止 e5，準備自己的 e5。"],["Nf3","白方出子。"],["O-O","先讓王安全。"],["Be2","白方準備易位。"],["e5","關鍵反擊：挑戰 d4。"],["d5","Center Control（控制中心）。"]]}],"Scotch Game":[{"name":"Scotch Gambit","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","出子並攻擊 e5。"],["Nc6","保護 e5。"],["d4","立刻打開中心。"],["exd4","黑方兌掉中心兵。"],["Bc4","Development（出子）。"],["Bc5","Development（出子）、支援 d4 的兵。"],["O-O","Kingside Castling（短易位）。"],["d6","d 兵推進到 d6，爭取空間。"],["c3","c 兵推進到 c3，爭取空間。"],["Bg4","Relative Pin（相對牽制 f3 的馬）、Development（出子）。"]]},{"name":"Classical Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","出子並攻擊 e5。"],["Nc6","保護 e5。"],["d4","立刻打開中心。"],["exd4","黑方兌掉中心兵。"],["Nxd4","白馬佔據中心。"],["Bc5","Development（出子）。"],["Nxc6","Trade（兌子）。"],["Qf6","攻擊 c6 的馬。"]]},{"name":"Göring Gambit","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","出子並攻擊 e5。"],["Nc6","保護 e5。"],["d4","立刻打開中心。"],["exd4","黑方兌掉中心兵。"],["c3","c 兵推進到 c3，爭取空間。"],["dxc3","Trade（兌子）。"],["Nxc3","Material Gain（得子：吃掉兵）。"],["Bb4","Absolute Pin（絕對牽制 c3 的馬）、Development（出子）。"]]},{"name":"Steinitz Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","出子並攻擊 e5。"],["Nc6","保護 e5。"],["d4","立刻打開中心。"],["exd4","黑方兌掉中心兵。"],["Nxd4","白馬佔據中心。"],["Qh4","攻擊 e4 的兵。"]]},{"name":"Lolli Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","出子並攻擊 e5。"],["Nc6","保護 e5。"],["d4","立刻打開中心。"],["Nxd4","馬吃掉 d4 的兵。"]]}],"Vienna Game":[{"name":"Stanley Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nc3","先出這匹馬，保留 f4 的選擇。"],["Nf6","出子並攻擊 e4。"],["Bc4","Development（出子）。"],["Nxe4","馬吃掉 e4 的兵。"],["Qh5","攻擊 e5 的兵。"],["Nd6","攻擊 c4 的象、支援 f7 的兵。"],["Bb3","象調到 b3。"],["Be7","Development（出子）。"]]},{"name":"Vienna Gambit","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nc3","先出這匹馬，保留 f4 的選擇。"],["Nf6","出子並攻擊 e4。"],["f4","Vienna Gambit：衝擊 e5，爭奪主動。"],["d5","正確的反擊：在中心回應。"],["fxe5","吃掉中心兵。"],["Nxe4","黑馬進入中心。"],["Qf3","支援 c3 的馬。"],["f5","支援 e4 的馬。"]]},{"name":"Paulsen Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nc3","先出這匹馬，保留 f4 的選擇。"],["Nc6","Development（出子）。"],["g3","g 兵推進到 g3，爭取空間。"],["Nf6","Development（出子）。"],["Bg2","Fianchetto（側翼出象）、支援 e4 的兵。"],["Bc5","Development（出子）。"],["Nge2","Development（出子）。"],["d5","Center Control（控制中心）。"]]},{"name":"Mieses Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nc3","先出這匹馬，保留 f4 的選擇。"],["Nf6","出子並攻擊 e4。"],["g3","g 兵推進到 g3，爭取空間。"],["d5","Center Control（控制中心）。"],["exd5","Trade（兌子）、Center Control（控制中心）。"],["c6","c 兵推進到 c6，爭取空間。"]]}],"Four Knights Game":[{"name":"Spanish Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Nc3","出第二匹馬。"],["Nf6","四馬到齊。"],["Bb5","對 c6 的馬施壓。"],["Bb4","黑方鏡像回應。"],["O-O","先保護王。"],["O-O","黑方也易位。"],["Bxc6","Trade（兌子）、支援 e4 的兵。"]]},{"name":"Scotch Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Nc3","出第二匹馬。"],["Nf6","四馬到齊。"],["d4","Center Control（控制中心）。"],["Bb4","Absolute Pin（絕對牽制 c3 的馬）、Development（出子）。"],["Nxe5","馬吃掉 e5 的兵。"],["Qe7","支援 d7 的兵。"]]},{"name":"Italian Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Bc4","Development（出子）。"],["Nf6","Development（出子）、攻擊 e4 的兵。"],["Nc3","Development（出子）、支援 e4 的兵。"]]},{"name":"Halloween Gambit","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Nc3","出第二匹馬。"],["Nf6","四馬到齊。"],["Nxe5","馬吃掉 e5 的兵。"],["Nxe5","Material Gain（得子：吃掉馬）。"],["d4","Center Control（控制中心）、攻擊 e5 的馬。"],["Ng6","馬調到 g6。"],["e5","Center Control（控制中心）、攻擊 f6 的馬。"],["Ng8","馬調到 g8。"],["Bc4","Development（出子）。"],["Bb4","Absolute Pin（絕對牽制 c3 的馬）、Development（出子）。"],["Qf3","支援 c3 的馬。"],["f5","f 兵推進到 f5，爭取空間。"]]},{"name":"Gunsberg Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["Nf3","攻擊 e5。"],["Nc6","保護 e5。"],["Nc3","出第二匹馬。"],["Nf6","四馬到齊。"],["a3","a 兵推進到 a3，爭取空間。"]]}],"King's Gambit":[{"name":"Bishop's Gambit","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["f4","King's Gambit：棄 f 兵換中心和 Initiative（主動權）。"],["exf4","接受棄兵。"],["Bc4","Development（出子）。"],["d5","Center Control（控制中心）。"],["Bxd5","象吃掉 d5 的兵。"],["Qh4","Check（將軍）。"],["Kf1","王調到 f1。"],["Bd6","Development（出子）。"]]},{"name":"Falkbeer Countergambit","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["f4","King's Gambit：棄 f 兵換中心和 Initiative（主動權）。"],["d5","Center Control（控制中心）、攻擊 e4 的兵。"],["exd5","Trade（兌子）、Center Control（控制中心）。"],["e4","Center Control（控制中心）。"],["d3","攻擊 e4 的兵。"],["Nf6","Development（出子）、攻擊 d5 的兵、支援 e4 的兵。"],["dxe4","Trade（兌子）、Center Control（控制中心）、支援 d5 的兵。"],["Nxe4","Material Gain（得子：吃掉兵）。"],["Qe2","Absolute Pin（絕對牽制 e4 的馬）、攻擊 e4 的馬。"]]},{"name":"Classical Variation","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["f4","King's Gambit：棄 f 兵換中心和 Initiative（主動權）。"],["Bc5","Development（出子）。"],["Nf3","Development（出子）、攻擊 e5 的兵。"],["d6","支援 e5 的兵。"],["c3","c 兵推進到 c3，爭取空間。"],["Bg4","Relative Pin（相對牽制 f3 的馬）、Development（出子）。"],["fxe5","Trade（兌子）、Center Control（控制中心）。"],["dxe5","Trade（兌子）、Center Control（控制中心）。"],["Qa4","Check（將軍）。"]]},{"name":"Cunningham Defense","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["f4","King's Gambit：棄 f 兵換中心和 Initiative（主動權）。"],["exf4","接受棄兵。"],["Nf3","出子並阻止 Qh4+。"],["Be7","Development（出子）。"],["Bc4","Development（出子）。"],["Bh4","Check（將軍）。"],["g3","g 兵推進到 g3，爭取空間。"],["fxg3","Trade（兌子）。"],["O-O","Kingside Castling（短易位）、支援 h2 的兵。"],["gxh2","Check（將軍）、Trade（兌子）、Passed Pawn（通路兵）。"],["Kh1","攻擊 h2 的兵。"]]},{"name":"Fischer Defense","moves":[["e4","佔中心。"],["e5","黑方對等回應。"],["f4","King's Gambit：棄 f 兵換中心和 Initiative（主動權）。"],["exf4","接受棄兵。"],["Nf3","出子並阻止 Qh4+。"],["d6","d 兵推進到 d6，爭取空間。"]]}],"English Opening":[{"name":"King's English Variation","moves":[["c4","用側兵控制 d5。"],["e5","黑方佔中心。"],["Nc3","繼續控制 d5。"],["Nc6","Development（出子）。"],["g3","g 兵推進到 g3，爭取空間。"],["g6","g 兵推進到 g6，爭取空間。"],["Bg2","Fianchetto（側翼出象）。"],["Bg7","Fianchetto（側翼出象）。"],["d3","d 兵推進到 d3，爭取空間。"],["d6","d 兵推進到 d6，爭取空間。"]]},{"name":"Symmetrical Variation","moves":[["c4","用側兵控制 d5。"],["c5","c 兵推進到 c5，爭取空間。"],["Nf3","Development（出子）。"],["Nf6","Development（出子）。"],["Nc3","Development（出子）。"],["Nc6","Development（出子）。"],["g3","g 兵推進到 g3，爭取空間。"],["d5","Center Control（控制中心）、攻擊 c4 的兵。"],["d4","Center Control（控制中心）、攻擊 c5 的兵。"],["cxd4","Trade（兌子）、Center Control（控制中心）。"]]},{"name":"Anglo-Indian Defense","moves":[["c4","用側兵控制 d5。"],["Nf6","Development（出子）。"],["Nc3","Development（出子）。"],["d5","Center Control（控制中心）、攻擊 c4 的兵。"],["cxd5","Trade（兌子）、Center Control（控制中心）。"],["Nxd5","馬吃掉 d5 的兵。"],["g3","g 兵推進到 g3，爭取空間。"],["g6","g 兵推進到 g6，爭取空間。"],["Bg2","Fianchetto（側翼出象）。"],["Nb6","馬調到 b6。"]]},{"name":"Agincourt Defense","moves":[["c4","用側兵控制 d5。"],["e6","e 兵推進到 e6，爭取空間。"],["Nf3","Development（出子）。"],["d5","Center Control（控制中心）、攻擊 c4 的兵。"],["b3","支援 c4 的兵。"],["Nf6","Development（出子）、支援 d5 的兵。"],["Bb2","Fianchetto（側翼出象）。"],["Be7","Development（出子）、支援 f6 的馬。"],["e3","e 兵推進到 e3，爭取空間。"],["O-O","Kingside Castling（短易位）。"]]},{"name":"Anglo-Scandinavian Defense","moves":[["c4","用側兵控制 d5。"],["d5","Center Control（控制中心）、攻擊 c4 的兵。"],["cxd5","Trade（兌子）、Center Control（控制中心）。"],["Qxd5","Material Gain（得子：吃掉兵）。"],["Nc3","Development（出子）、攻擊 d5 的后、支援 a2 的兵。"],["Qa5","后調到 a5。"]]},{"name":"Anglo-Dutch Defense","moves":[["c4","用側兵控制 d5。"],["f5","f 兵推進到 f5，爭取空間。"],["e4","Center Control（控制中心）、攻擊 f5 的兵。"]]}],"Catalan Opening":[{"name":"Closed","moves":[["d4","佔中心。"],["Nf6","阻止 e4。"],["c4","爭奪 d5。"],["e6","準備 d5。"],["g3","Catalan 的特色：象走長斜線。"],["d5","黑方佔中心。"],["Bg2","象對準 d5 和 b7。"],["Be7","出象準備易位。"],["Nf3","出子。"],["O-O","黑王安全。"],["O-O","白王安全。"],["Nbd7","Development（出子）。"]]},{"name":"Open Defense","moves":[["d4","佔中心。"],["Nf6","阻止 e4。"],["c4","爭奪 d5。"],["e6","準備 d5。"],["g3","Catalan 的特色：象走長斜線。"],["d5","黑方佔中心。"],["Bg2","象對準 d5 和 b7。"],["dxc4","Material Gain（得子：吃掉兵）。"],["Nf3","Development（出子）、支援 d4 的兵。"],["Be7","Development（出子）。"]]},{"name":"Tarrasch Defense","moves":[["d4","佔中心。"],["Nf6","阻止 e4。"],["c4","爭奪 d5。"],["e6","準備 d5。"],["g3","Catalan 的特色：象走長斜線。"],["d5","黑方佔中心。"],["Bg2","象對準 d5 和 b7。"],["c5","c 兵推進到 c5，爭取空間。"],["Nf3","Development（出子）、支援 d4 的兵。"],["Nc6","Development（出子）。"]]},{"name":"Hungarian Gambit","moves":[["d4","佔中心。"],["Nf6","阻止 e4。"],["c4","爭奪 d5。"],["e6","準備 d5。"],["g3","Catalan 的特色：象走長斜線。"],["e5","Center Control（控制中心）。"]]}],"Scandinavian Defense":[{"name":"Modern Variation","moves":[["e4","白方佔中心。"],["d5","立刻挑戰 e4。"],["exd5","白方吃兵。"],["Nf6","Development（出子）、攻擊 d5 的兵。"],["d4","Center Control（控制中心）。"],["Nxd5","Material Gain（得子：吃掉兵）。"],["Nf3","Development（出子）。"],["Bg4","Relative Pin（相對牽制 f3 的馬）、Development（出子）。"]]},{"name":"Main Line","moves":[["e4","白方佔中心。"],["d5","立刻挑戰 e4。"],["exd5","白方吃兵。"],["Qxd5","用后吃回。"],["Nc3","白方出馬攻后，搶到 Tempo（先手）。"],["Qa5","后退到安全又有牽制力的位置。"],["b4","攻擊 a5 的后。"]]},{"name":"Portuguese Gambit","moves":[["e4","白方佔中心。"],["d5","立刻挑戰 e4。"],["exd5","白方吃兵。"],["Nf6","Development（出子）、攻擊 d5 的兵。"],["d4","Center Control（控制中心）。"],["Bg4","Development（出子）、攻擊 d1 的后。"],["f3","攻擊 g4 的象。"],["Bf5","象調到 f5。"],["Bb5","Check（將軍）、Development（出子）。"],["Nbd7","Development（出子）。"],["c4","支援 d5 的兵。"]]},{"name":"Anderssen Counterattack","moves":[["e4","白方佔中心。"],["d5","立刻挑戰 e4。"],["exd5","白方吃兵。"],["Qxd5","用后吃回。"],["Nc3","白方出馬攻后，搶到 Tempo（先手）。"],["Qa5","后退到安全又有牽制力的位置。"],["d4","白方佔中心。"],["e5","Center Control（控制中心）。"]]},{"name":"Valencian Variation","moves":[["e4","白方佔中心。"],["d5","立刻挑戰 e4。"],["exd5","白方吃兵。"],["Qxd5","用后吃回。"],["Nc3","白方出馬攻后，搶到 Tempo（先手）。"],["Qd8","后調到 d8。"],["d4","Center Control（控制中心）。"],["Nf6","Development（出子）。"],["Nf3","Development（出子）、支援 d4 的兵。"],["c6","c 兵推進到 c6，爭取空間。"]]}],"Petrov's Defense":[{"name":"Classical Attack","moves":[["e4","白方佔中心。"],["e5","對等回應。"],["Nf3","白方攻擊 e5。"],["Nf6","不防守，直接反擊 e4。"],["Nxe5","白方吃兵。"],["d6","先趕走白馬；不要馬上吃 e4。"],["Nf3","白馬退回。"],["Nxe4","現在安全地取回兵。"],["d4","白方佔中心。"],["Nf6","馬調到 f6。"]]},{"name":"Modern Attack","moves":[["e4","白方佔中心。"],["e5","對等回應。"],["Nf3","白方攻擊 e5。"],["Nf6","不防守，直接反擊 e4。"],["d4","Center Control（控制中心）、攻擊 e5 的兵。"],["exd4","Trade（兌子）、Center Control（控制中心）。"],["e5","Center Control（控制中心）、攻擊 f6 的馬。"],["Ne4","馬調到 e4。"],["Qe2","攻擊 e4 的馬、支援 f2 的兵。"],["Nc5","馬調到 c5。"],["Nxd4","Material Gain（得子：吃掉兵）。"],["Nc6","Development（出子）、攻擊 d4 的馬。"]]},{"name":"Cochrane Gambit","moves":[["e4","白方佔中心。"],["e5","對等回應。"],["Nf3","白方攻擊 e5。"],["Nf6","不防守，直接反擊 e4。"],["Nxe5","白方吃兵。"],["d6","先趕走白馬；不要馬上吃 e4。"],["Nxf7","馬吃掉 f7 的兵。"]]},{"name":"Italian Variation","moves":[["e4","白方佔中心。"],["e5","對等回應。"],["Nf3","白方攻擊 e5。"],["Nf6","不防守，直接反擊 e4。"],["Bc4","Development（出子）。"]]},{"name":"Three Knights Game","moves":[["e4","白方佔中心。"],["e5","對等回應。"],["Nf3","白方攻擊 e5。"],["Nf6","不防守，直接反擊 e4。"],["Nc3","Development（出子）、支援 e4 的兵。"]]}],"Sicilian Dragon":[{"name":"Yugoslav Attack","moves":[["e4","白方佔中心。"],["c5","爭奪 d4。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","Dragon 的起手：準備 Fianchetto。"],["Be3","白方出象。"],["Bg7","龍象控制長斜線。"],["f3","鞏固 e4。"],["O-O","王到安全位置。"],["Qd2","準備長易位。"],["Nc6","出子並對 d4 施壓。"],["g4","g 兵推進到 g4，爭取空間。"]]},{"name":"Classical Variation","moves":[["e4","白方佔中心。"],["c5","爭奪 d4。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","Dragon 的起手：準備 Fianchetto。"],["Be2","Development（出子）。"]]},{"name":"Levenfish Variation","moves":[["e4","白方佔中心。"],["c5","爭奪 d4。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","Dragon 的起手：準備 Fianchetto。"],["f4","f 兵推進到 f4，爭取空間。"]]},{"name":"Fianchetto Variation","moves":[["e4","白方佔中心。"],["c5","爭奪 d4。"],["Nf3","白方準備 d4。"],["d6","控制 e5。"],["d4","打開中心。"],["cxd4","用側兵換中心兵。"],["Nxd4","白方吃回。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","Dragon 的起手：準備 Fianchetto。"],["g3","g 兵推進到 g3，爭取空間。"]]}],"Slav Defense":[{"name":"Exchange Variation","moves":[["d4","白方佔中心。"],["d5","對等回應。"],["c4","Queen's Gambit。"],["c6","用 c 兵支撐 d5，白格象不被擋住。"],["cxd5","Trade（兌子）、Center Control（控制中心）。"],["cxd5","Material Gain（得子：吃掉兵）、Center Control（控制中心）。"],["Nc3","Development（出子）。"],["Nf6","Development（出子）、支援 d5 的兵。"],["Nf3","Development（出子）。"],["Nc6","Development（出子）。"],["Bf4","Development（出子）。"],["Bf5","Development（出子）。"]]},{"name":"Quiet Variation","moves":[["d4","白方佔中心。"],["d5","對等回應。"],["c4","Queen's Gambit。"],["c6","用 c 兵支撐 d5，白格象不被擋住。"],["Nf3","白方出子。"],["Nf6","出子。"],["e3","e 兵推進到 e3，爭取空間。"],["Bf5","Development（出子）。"],["Nc3","Development（出子）。"],["e6","支援 d5 的兵。"]]},{"name":"Czech Variation","moves":[["d4","白方佔中心。"],["d5","對等回應。"],["c4","Queen's Gambit。"],["c6","用 c 兵支撐 d5，白格象不被擋住。"],["Nf3","白方出子。"],["Nf6","出子。"],["Nc3","增加對 d5 的壓力。"],["dxc4","這時吃兵。"],["a4","阻止 b5 守兵。"],["Bf5","白格象出到好位置。"],["Nh4","攻擊 f5 的象。"]]},{"name":"Chebanenko Variation","moves":[["d4","白方佔中心。"],["d5","對等回應。"],["c4","Queen's Gambit。"],["c6","用 c 兵支撐 d5，白格象不被擋住。"],["Nf3","白方出子。"],["Nf6","出子。"],["Nc3","增加對 d5 的壓力。"],["a6","a 兵推進到 a6，爭取空間。"],["e3","e 兵推進到 e3，爭取空間。"],["Bf5","Development（出子）。"]]},{"name":"Modern Line","moves":[["d4","白方佔中心。"],["d5","對等回應。"],["c4","Queen's Gambit。"],["c6","用 c 兵支撐 d5，白格象不被擋住。"],["Nf3","白方出子。"],["Nf6","出子。"],["g3","g 兵推進到 g3，爭取空間。"],["dxc4","Material Gain（得子：吃掉兵）。"],["Bg2","Fianchetto（側翼出象）。"],["g6","g 兵推進到 g6，爭取空間。"]]}],"Nimzo-Indian Defense":[{"name":"Classical Variation","moves":[["d4","白方佔中心。"],["Nf6","阻止 e4。"],["c4","擴張空間。"],["e6","打開黑格象。"],["Nc3","準備 e4。"],["Bb4","Pin（牽制）c3 馬，阻止 e4。"],["Qc2","支援 c3 的馬。"],["Nc6","Development（出子）、攻擊 d4 的兵。"],["Nf3","Development（出子）、支援 d4 的兵。"],["d6","d 兵推進到 d6，爭取空間。"]]},{"name":"Sämisch Variation","moves":[["d4","白方佔中心。"],["Nf6","阻止 e4。"],["c4","擴張空間。"],["e6","打開黑格象。"],["Nc3","準備 e4。"],["Bb4","Pin（牽制）c3 馬，阻止 e4。"],["a3","攻擊 b4 的象。"],["Bxc3","Check（將軍）、Trade（兌子）。"],["bxc3","Material Gain（得子：吃掉象）。"],["O-O","Kingside Castling（短易位）。"]]},{"name":"St. Petersburg Variation","moves":[["d4","白方佔中心。"],["Nf6","阻止 e4。"],["c4","擴張空間。"],["e6","打開黑格象。"],["Nc3","準備 e4。"],["Bb4","Pin（牽制）c3 馬，阻止 e4。"],["e3","穩健地準備出象。"],["b6","b 兵推進到 b6，爭取空間。"],["Ne2","Development（出子）、支援 c3 的馬。"],["Ne4","馬調到 e4。"]]},{"name":"Leningrad Variation","moves":[["d4","白方佔中心。"],["Nf6","阻止 e4。"],["c4","擴張空間。"],["e6","打開黑格象。"],["Nc3","準備 e4。"],["Bb4","Pin（牽制）c3 馬，阻止 e4。"],["Bg5","Relative Pin（相對牽制 f6 的馬）、Development（出子）。"],["h6","攻擊 g5 的象。"],["Bh4","Relative Pin（相對牽制 f6 的馬）。"],["c5","c 兵推進到 c5，爭取空間。"],["d5","Center Control（控制中心）。"],["b5","攻擊 c4 的兵。"]]},{"name":"Three Knights Variation","moves":[["d4","白方佔中心。"],["Nf6","阻止 e4。"],["c4","擴張空間。"],["e6","打開黑格象。"],["Nc3","準備 e4。"],["Bb4","Pin（牽制）c3 馬，阻止 e4。"],["Nf3","Development（出子）。"],["c5","c 兵推進到 c5，爭取空間。"],["d5","Center Control（控制中心）。"],["Ne4","馬調到 e4。"]]}],"Pirc Defense":[{"name":"Austrian Attack","moves":[["e4","白方佔中心。"],["d6","控制 e5。"],["d4","雙兵中心。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","準備 Fianchetto。"],["f4","f 兵推進到 f4，爭取空間。"],["Bg7","Fianchetto（側翼出象）。"],["Nf3","Development（出子）。"],["O-O","Kingside Castling（短易位）。"]]},{"name":"Classical Variation","moves":[["e4","白方佔中心。"],["d6","控制 e5。"],["d4","雙兵中心。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","準備 Fianchetto。"],["Nf3","白方出子。"],["Bg7","象瞄準中心。"],["Be2","白方準備易位。"],["O-O","王到安全位置。"],["O-O","白王安全。"],["Nc6","Development（出子）。"]]},{"name":"150 Attack","moves":[["e4","白方佔中心。"],["d6","控制 e5。"],["d4","雙兵中心。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","準備 Fianchetto。"],["Be3","Development（出子）。"],["c6","c 兵推進到 c6，爭取空間。"],["Qd2","后調到 d2。"]]},{"name":"Byrne Variation","moves":[["e4","白方佔中心。"],["d6","控制 e5。"],["d4","雙兵中心。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","準備 Fianchetto。"],["Bg5","Development（出子）。"]]},{"name":"Sveshnikov System","moves":[["e4","白方佔中心。"],["d6","控制 e5。"],["d4","雙兵中心。"],["Nf6","攻擊 e4。"],["Nc3","保護 e4。"],["g6","準備 Fianchetto。"],["g3","g 兵推進到 g3，爭取空間。"]]}]};
 
 // 每一手：[走法, 用意]
 const OPENINGS = [
@@ -5283,6 +5288,9 @@ const OPENINGS = [
 
 const $ = (id) => document.getElementById(id);
 let opening = OPENINGS[0];
+let lines = [];        // 主線 + 各變化
+let choice = 0;        // 選中的變化；-1 代表練習時隨機
+let path = [];         // 目前這條線的 [走法, 講解]
 let step = 0;          // 已走的手數
 let practice = false;
 let picked = null;     // 練習時選中的格子
@@ -5290,14 +5298,35 @@ let message = '';
 let hint = false;
 let timer = null;
 
+// 已完成的變化，格式是「開局|變化」
 let done = [];
-try { done = JSON.parse(localStorage.getItem('openings-done')) || []; } catch {}
+try {
+  done = JSON.parse(localStorage.getItem('lines-done'))
+    || (JSON.parse(localStorage.getItem('openings-done')) || []).map((name) => `${name}|主線`);
+} catch {}
 
-function position(n = step) {
+const linesOf = (o) => [{ name: '主線', moves: o.moves }, ...(VARIATIONS[o.name] || [])];
+const isDone = (o, l) => done.includes(`${o.name}|${l.name}`);
+const clean = (san) => san.replace(/[+#]/g, '');
+const pool = () => (choice < 0 ? lines : [lines[choice]]);
+// 和目前走法一致的線
+const matching = () => pool().filter((l) => path.slice(0, step).every((m, i) => l.moves[i]?.[0] === m[0]));
+const nextMoves = () => [...new Map(matching().filter((l) => l.moves[step]).map((l) => [l.moves[step][0], l.moves[step]])).values()];
+const isMine = (i) => (i % 2 === 0) === (opening.side === 'w');
+// 後面還有沒有輪到自己的手
+const moreForMe = () => matching().some((l) => l.moves.some((_, i) => i >= step && isMine(i)));
+
+function position() {
   const chess = new Chess();
   let last = null;
-  for (let i = 0; i < n; i++) last = chess.move(opening.moves[i][0]);
+  for (let i = 0; i < step; i++) last = chess.move(path[i][0]);
   return { chess, last };
+}
+
+// 這個變化從第幾手開始和主線不同
+function branchPoint(line) {
+  const i = line.moves.findIndex((m, n) => opening.moves[n]?.[0] !== m[0]);
+  return i < 0 ? 0 : i;
 }
 
 function renderList() {
@@ -5309,9 +5338,11 @@ function renderList() {
       const li = document.createElement('li');
       const btn = document.createElement('button');
       const head = document.createElement('b');
-      head.textContent = `${done.includes(o.name) ? '✅ ' : ''}${o.name}`;
+      const all = linesOf(o);
+      const count = all.filter((l) => isDone(o, l)).length;
+      head.textContent = `${count === all.length ? '✅ ' : ''}${o.name}`;
       const sub = document.createElement('small');
-      sub.textContent = `${o.zh}${o.easy ? ' · 新手友善' : ''}`;
+      sub.textContent = `${o.zh}${o.easy ? ' · 新手友善' : ''} · 已練 ${count}/${all.length} 條`;
       btn.append(head, sub);
       btn.onclick = () => open(o);
       li.append(btn);
@@ -5322,37 +5353,58 @@ function renderList() {
 
 function open(o) {
   opening = o;
+  lines = linesOf(o);
+  choice = 0;
   $('learn-list').hidden = true;
   $('learn').hidden = false;
   start(false);
   window.scrollTo(0, 0);
 }
 
+function fillSelect() {
+  const options = lines.map((l, i) => new Option(`${isDone(opening, l) ? '✅ ' : ''}${l.name}`, i));
+  if (practice) options.unshift(new Option('🎲 隨機變化（對手自己選）', -1));
+  $('learn-line').replaceChildren(...options);
+  $('learn-line').value = choice;
+}
+
 function start(isPractice) {
   clearTimeout(timer);
+  if (isPractice && !practice && choice === 0) choice = -1;
+  if (!isPractice && choice < 0) choice = 0;
   practice = isPractice;
-  step = 0;
+  path = practice ? [] : lines[choice].moves;
+  step = practice || !choice ? 0 : branchPoint(lines[choice]);
   picked = null;
   message = '';
   hint = false;
   for (const btn of $('learn-mode').children) btn.classList.toggle('current', (btn.dataset.mode === 'practice') === practice);
+  fillSelect();
   render();
   reply();
 }
 
-// 練習時輪到對手就自動走
+function play(entry) {
+  path = [...path.slice(0, step), entry];
+  step++;
+  message = '';
+  hint = false;
+  if (!moreForMe()) finish();
+  render();
+  reply();
+}
+
+// 練習時輪到對手就自動走，有多種走法時隨機挑
 function reply() {
-  if (!practice || step >= opening.moves.length || position().chess.turn() === opening.side) return;
-  timer = setTimeout(() => {
-    step++;
-    render();
-    reply();
-  }, 600);
+  if (!practice || position().chess.turn() === opening.side) return;
+  const options = nextMoves();
+  if (!options.length) return;
+  timer = setTimeout(() => play(options[Math.floor(Math.random() * options.length)]), 600);
 }
 
 function tap(square) {
   const { chess } = position();
-  if (!practice || chess.turn() !== opening.side || step >= opening.moves.length) return;
+  if (!practice || chess.turn() !== opening.side || !nextMoves().length) return;
   const piece = chess.get(square);
   if (piece?.color === opening.side) {
     picked = square;
@@ -5361,30 +5413,28 @@ function tap(square) {
   const move = picked && chess.moves({ square: picked, verbose: true }).find((m) => m.to === square);
   picked = null;
   if (!move) return render();
-  if (move.san.replace(/[+#]/, '') === opening.moves[step][0]) {
-    step++;
-    message = '';
-    hint = false;
-    if (!moreForMe()) finish();
-    render();
-    reply();
-  } else {
-    message = `${move.san} 不在這課的主線，再試一次。`;
-    render();
-  }
+  const entry = nextMoves().find((m) => m[0] === clean(move.san));
+  if (entry) return play(entry);
+  message = `${move.san} 不在這課的走法裡，再試一次。`;
+  render();
 }
 
-// 自己的最後一手走完就算完成
+// 自己的手都走完的線就打勾
 function finish() {
-  if (!done.includes(opening.name)) done.push(opening.name);
-  try { localStorage.setItem('openings-done', JSON.stringify(done)); } catch {}
+  for (const l of matching()) {
+    const complete = l.moves.every((_, i) => i < step || !isMine(i));
+    if (complete && !isDone(opening, l)) done.push(`${opening.name}|${l.name}`);
+  }
+  try { localStorage.setItem('lines-done', JSON.stringify(done)); } catch {}
+  fillSelect();
 }
 
 function render() {
   const { chess, last } = position();
   const flipped = opening.side === 'b';
-  const mine = practice && chess.turn() === opening.side && step < opening.moves.length;
-  const answer = mine && hint ? new Chess(chess.fen()).move(opening.moves[step][0]) : null;
+  const options = nextMoves();
+  const mine = practice && chess.turn() === opening.side && options.length > 0;
+  const answers = mine && hint ? options.map((m) => new Chess(chess.fen()).move(m[0])) : [];
   const targets = picked ? chess.moves({ square: picked, verbose: true }).map((m) => m.to) : [];
 
   const squares = [];
@@ -5395,7 +5445,7 @@ function render() {
     if (last && (square === last.from || square === last.to)) div.classList.add('played');
     if (square === picked) div.classList.add('picked');
     if (targets.includes(square)) div.classList.add('target');
-    if (answer && (square === answer.from || square === answer.to)) div.classList.add('best');
+    if (answers.some((m) => square === m.from || square === m.to)) div.classList.add('best');
     if (f === (flipped ? 7 : 0)) div.dataset.rank = 8 - r;
     if (r === (flipped ? 0 : 7)) div.dataset.file = 'abcdefgh'[f];
     if (piece) {
@@ -5409,19 +5459,20 @@ function render() {
   $('learn-board').replaceChildren(...(flipped ? squares.reverse() : squares));
 
   $('learn-title').textContent = opening.name;
-  $('learn-count').textContent = `${step} / ${opening.moves.length}`;
-  const note = step ? opening.moves[step - 1][1] : '';
+  $('learn-count').textContent = practice ? `第 ${step} 手` : `${step} / ${path.length}`;
+  const note = step ? path[step - 1][1] : '';
   let title = step ? `${Math.ceil(step / 2)}${step % 2 ? '.' : '…'} ${last.san}` : opening.zh;
-  let text = note || (practice ? '' : '按 ▶ 一手一手看，看懂後切到「練習」。');
+  let text = note || (practice ? '' : '按 ▶ 一手一手看；上面的選單可以換變化。');
+  if (!practice && choice > 0 && step === branchPoint(lines[choice])) text += `\n下一手開始和主線不同：${lines[choice].name}。`;
   if (practice) {
-    const finished = !moreForMe() && !mine;
-    if (finished) {
+    const names = matching().map((l) => l.name);
+    if (!moreForMe()) {
       title = '完成！';
-      text = '主線走完了。按「重來」再練一次。';
+      text = `你走的是：${names.slice(0, 3).join('、')}。\n按「重來」練下一條。`;
     } else if (message) {
       text = message;
     } else if (mine) {
-      text = `${note ? `${note}\n` : ''}換你走${answer ? `：${answer.san}` : '。'}`;
+      text = `${note ? `${note}\n` : ''}換你走${answers.length ? `：${answers.map((m) => m.san).join(' 或 ')}` : '。'}`;
     }
   }
   $('learn-move').textContent = title;
@@ -5430,13 +5481,8 @@ function render() {
   for (const btn of $('learn-nav').children) btn.hidden = (btn.dataset.for === 'practice') !== practice;
 }
 
-// 這條線後面還有沒有輪到自己的手
-function moreForMe() {
-  return opening.moves.some((_, i) => i >= step && (i % 2 === 0) === (opening.side === 'w'));
-}
-
 function go(n) {
-  step = Math.max(0, Math.min(opening.moves.length, n));
+  step = Math.max(0, Math.min(path.length, n));
   render();
 }
 
@@ -5463,7 +5509,11 @@ $('learn-mode').onclick = (e) => {
 $('learn-first').onclick = () => go(0);
 $('learn-prev').onclick = () => go(step - 1);
 $('learn-next').onclick = () => go(step + 1);
-$('learn-last').onclick = () => go(opening.moves.length);
+$('learn-last').onclick = () => go(path.length);
+$('learn-line').onchange = (e) => {
+  choice = Number(e.target.value);
+  start(practice);
+};
 $('learn-restart').onclick = () => start(true);
 $('learn-hint').onclick = () => { hint = true; message = ''; render(); };
 document.addEventListener('keydown', (e) => {
