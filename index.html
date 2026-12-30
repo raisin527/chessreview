@@ -186,6 +186,11 @@ nav button { border-radius: 14px; font-size: 18px; }
 }
 #learn .analyze { flex-wrap: wrap; }
 #learn-line { width: 100%; min-width: 0; padding: 8px 12px; }
+#openings b { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.level { flex: none; padding: 2px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; }
+.lv1 { background: #2f9e4433; color: #69db7c; }
+.lv2 { background: #e6a70033; color: #ffd43b; }
+.lv3 { background: #d92d2d33; color: #ff8787; }
 /* cburnett pieces by Colin M.L. Burnett (CC BY-SA 3.0 / GPL / BSD), via chessground */
 .p-wp { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg=='); }
 .p-wb { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg=='); }
@@ -5024,7 +5029,7 @@ const VARIATIONS = {"Italian Game":[{"name":"Two Knights Defense","moves":[["e4"
 
 // 每一手：[走法, 用意]
 const OPENINGS = [
-  { name: 'Italian Game', zh: '義大利開局', side: 'w', easy: true, moves: [
+  { name: 'Italian Game', level: 1, zh: '義大利開局', side: 'w', moves: [
     ['e4', '搶佔 Center（中心），同時打開后和白格象的路線。'], ['e5', '黑方對等爭奪中心。'],
     ['Nf3', 'Development（出子）並攻擊 e5 兵。'], ['Nc6', '出馬保護 e5。'],
     ['Bc4', '象瞄準 f7，黑方開局最脆弱的格子。'], ['Bc5', '黑象同樣瞄準 f2。'],
@@ -5032,7 +5037,7 @@ const OPENINGS = [
     ['d3', '穩固保護 e4，走慢而安全的路線。'], ['d6', '保護 e5，同時打開黑格外的象路。'],
     ['O-O', 'Kingside Castling（短易位），把王藏好。'], ['O-O', '雙方完成 King Safety（王的安全），進入中局。'],
   ] },
-  { name: 'London System', zh: '倫敦體系', side: 'w', easy: true, moves: [
+  { name: 'London System', level: 1, zh: '倫敦體系', side: 'w', moves: [
     ['d4', '控制 e5，佔住中心。'], ['d5', '黑方阻止白兵推進。'],
     ['Bf4', 'London 的招牌：先把黑格象出到兵鏈外面。'], ['Nf6', '出子並控制 e4。'],
     ['e3', '鞏固 d4，打開白格象。'], ['e6', '鞏固 d5。'],
@@ -5041,7 +5046,7 @@ const OPENINGS = [
     ['Nbd2', '出馬並支援 e4 的推進，不擋住 c 兵。'], ['Bd6', '黑方邀請 Trade（兌）你的好象。'],
     ['Bg3', '保留象；若黑吃 g3，h 線會為白車打開。'],
   ] },
-  { name: 'Ruy Lopez', zh: '西班牙開局', side: 'w', moves: [
+  { name: 'Ruy Lopez', level: 3, zh: '西班牙開局', side: 'w', moves: [
     ['e4', '佔中心。'], ['e5', '黑方對等回應。'], ['Nf3', '攻擊 e5。'], ['Nc6', '保護 e5。'],
     ['Bb5', '攻擊保護 e5 的馬，施加長期壓力。'], ['a6', 'Morphy Defense：先問象要去哪。'],
     ['Ba4', '退象但保持對 c6 的壓力。'], ['Nf6', '出子並攻擊 e4。'],
@@ -5049,14 +5054,14 @@ const OPENINGS = [
     ['Re1', '車保護 e4。'], ['b5', '趕走白象，解除對 c6 的壓力。'],
     ['Bb3', '象退到好斜線，繼續瞄準 f7。'], ['d6', '鞏固 e5，打開黑象的路。'],
   ] },
-  { name: "Queen's Gambit Declined", zh: '拒后翼棄兵', side: 'w', moves: [
+  { name: "Queen's Gambit Declined", level: 2, zh: '拒后翼棄兵', side: 'w', moves: [
     ['d4', '佔中心。'], ['d5', '黑方對等回應。'],
     ['c4', "Queen's Gambit：用側兵引誘黑方放棄中心。"], ['e6', '拒絕棄兵，穩固 d5。'],
     ['Nc3', '出子並對 d5 加壓。'], ['Nf6', '保護 d5。'],
     ['Bg5', 'Pin（牽制）f6 馬，削弱它對 d5 的保護。'], ['Be7', '解除牽制。'],
     ['e3', '打開白格象，鞏固 d4。'], ['O-O', '黑王到安全位置。'], ['Nf3', '完成出子，準備易位。'],
   ] },
-  { name: 'Caro-Kann Defense', zh: '卡羅—康防禦', side: 'b', easy: true, moves: [
+  { name: 'Caro-Kann Defense', level: 1, zh: '卡羅—康防禦', side: 'b', moves: [
     ['e4', '白方佔中心。'], ['c6', '準備 d5，而且不會擋住白格象。'],
     ['d4', '白方建立雙兵中心。'], ['d5', '直接挑戰 e4。'],
     ['Nc3', '白方保護 e4。'], ['dxe4', '兌掉中心兵。'],
@@ -5065,21 +5070,21 @@ const OPENINGS = [
     ['h4', '白方威脅 h5 困住象。'], ['h6', '給象留 h7 的退路。'],
     ['Nf3', '白方出子。'], ['Nd7', '出馬，阻止白馬跳 e5。'],
   ] },
-  { name: 'Sicilian Najdorf', zh: '西西里防禦', side: 'b', moves: [
+  { name: 'Sicilian Najdorf', level: 3, zh: '西西里防禦', side: 'b', moves: [
     ['e4', '白方佔中心。'], ['c5', '用側兵爭奪 d4，製造不對稱局面。'],
     ['Nf3', '白方準備 d4。'], ['d6', '控制 e5。'],
     ['d4', '白方打開中心。'], ['cxd4', '用側兵換中心兵。'],
     ['Nxd4', '白方吃回。'], ['Nf6', '出子並攻擊 e4。'],
     ['Nc3', '保護 e4。'], ['a6', 'Najdorf：阻止白子到 b5，準備 e5 或 b5。'],
   ] },
-  { name: 'French Defense', zh: '法蘭西防禦', side: 'b', moves: [
+  { name: 'French Defense', level: 2, zh: '法蘭西防禦', side: 'b', moves: [
     ['e4', '白方佔中心。'], ['e6', '穩固地準備 d5。'],
     ['d4', '雙兵中心。'], ['d5', '挑戰 e4。'],
     ['e5', 'Advance Variation：白方推進爭空間。'], ['c5', '攻擊兵鏈的根部 d4。'],
     ['c3', '白方支撐 d4。'], ['Nc6', '增加對 d4 的壓力。'],
     ['Nf3', '白方再保護 d4。'], ['Qb6', '繼續壓 d4，同時瞄準 b2。'],
   ] },
-  { name: "King's Indian Defense", zh: '王翼印度防禦', side: 'b', moves: [
+  { name: "King's Indian Defense", level: 3, zh: '王翼印度防禦', side: 'b', moves: [
     ['d4', '白方佔中心。'], ['Nf6', '出馬阻止 e4。'],
     ['c4', '白方擴張空間。'], ['g6', '準備 Fianchetto（側翼出象）。'],
     ['Nc3', '白方準備 e4。'], ['Bg7', '象控制長斜線。'],
@@ -5087,7 +5092,7 @@ const OPENINGS = [
     ['Nf3', '白方出子。'], ['O-O', '先讓王安全。'],
     ['Be2', '白方準備易位。'], ['e5', '關鍵反擊：挑戰 d4。'],
   ] },
-  { name: 'Scotch Game', zh: '蘇格蘭開局', side: 'w', moves: [
+  { name: 'Scotch Game', level: 2, zh: '蘇格蘭開局', side: 'w', moves: [
     ['e4', '佔中心。'],
     ['e5', '黑方對等回應。'],
     ['Nf3', '出子並攻擊 e5。'],
@@ -5104,7 +5109,7 @@ const OPENINGS = [
     ['Nd5', '黑馬跳到中心。'],
     ['c4', '再次趕馬，搶佔空間。'],
   ] },
-  { name: 'Vienna Game', zh: '維也納開局', side: 'w', easy: true, moves: [
+  { name: 'Vienna Game', level: 2, zh: '維也納開局', side: 'w', moves: [
     ['e4', '佔中心。'],
     ['e5', '黑方對等回應。'],
     ['Nc3', '先出這匹馬，保留 f4 的選擇。'],
@@ -5119,7 +5124,7 @@ const OPENINGS = [
     ['O-O', '黑王安全。'],
     ['Bd3', '挑戰 e4 上的黑馬。'],
   ] },
-  { name: 'Four Knights Game', zh: '四馬開局', side: 'w', easy: true, moves: [
+  { name: 'Four Knights Game', level: 1, zh: '四馬開局', side: 'w', moves: [
     ['e4', '佔中心。'],
     ['e5', '黑方對等回應。'],
     ['Nf3', '攻擊 e5。'],
@@ -5134,7 +5139,7 @@ const OPENINGS = [
     ['d6', '保護 e5。'],
     ['Bg5', 'Pin（牽制）f6 的馬。'],
   ] },
-  { name: "King's Gambit", zh: '王翼棄兵', side: 'w', moves: [
+  { name: "King's Gambit", level: 3, zh: '王翼棄兵', side: 'w', moves: [
     ['e4', '佔中心。'],
     ['e5', '黑方對等回應。'],
     ['f4', "King's Gambit：棄 f 兵換中心和 Initiative（主動權）。"],
@@ -5151,7 +5156,7 @@ const OPENINGS = [
     ['Bd6', '出象並攻擊 e5 的馬。'],
     ['O-O', '易位，車直接上到 f 線。'],
   ] },
-  { name: 'English Opening', zh: '英國式開局', side: 'w', moves: [
+  { name: 'English Opening', level: 2, zh: '英國式開局', side: 'w', moves: [
     ['c4', '用側兵控制 d5。'],
     ['e5', '黑方佔中心。'],
     ['Nc3', '繼續控制 d5。'],
@@ -5168,7 +5173,7 @@ const OPENINGS = [
     ['Be7', '出象準備易位。'],
     ['d3', '控制 e4，打開黑格象。'],
   ] },
-  { name: 'Catalan Opening', zh: '加泰隆尼亞開局', side: 'w', moves: [
+  { name: 'Catalan Opening', level: 3, zh: '加泰隆尼亞開局', side: 'w', moves: [
     ['d4', '佔中心。'],
     ['Nf6', '阻止 e4。'],
     ['c4', '爭奪 d5。'],
@@ -5188,7 +5193,7 @@ const OPENINGS = [
     ['Qc2', '后退到安全位置。'],
     ['Bb7', '黑象出到長斜線。'],
   ] },
-  { name: 'Scandinavian Defense', zh: '斯堪地那維亞防禦', side: 'b', easy: true, moves: [
+  { name: 'Scandinavian Defense', level: 1, zh: '斯堪地那維亞防禦', side: 'b', moves: [
     ['e4', '白方佔中心。'],
     ['d5', '立刻挑戰 e4。'],
     ['exd5', '白方吃兵。'],
@@ -5204,7 +5209,7 @@ const OPENINGS = [
     ['Bd2', '白方準備移開 c3 馬，對黑后發動 Discovered Attack（閃擊）。'],
     ['e6', '鞏固陣型，打開黑象。'],
   ] },
-  { name: "Petrov's Defense", zh: '俄羅斯防禦', side: 'b', moves: [
+  { name: "Petrov's Defense", level: 2, zh: '俄羅斯防禦', side: 'b', moves: [
     ['e4', '白方佔中心。'],
     ['e5', '對等回應。'],
     ['Nf3', '白方攻擊 e5。'],
@@ -5220,7 +5225,7 @@ const OPENINGS = [
     ['O-O', '白王安全。'],
     ['Be7', '出象準備易位。'],
   ] },
-  { name: 'Sicilian Dragon', zh: '西西里龍式', side: 'b', moves: [
+  { name: 'Sicilian Dragon', level: 3, zh: '西西里龍式', side: 'b', moves: [
     ['e4', '白方佔中心。'],
     ['c5', '爭奪 d4。'],
     ['Nf3', '白方準備 d4。'],
@@ -5238,7 +5243,7 @@ const OPENINGS = [
     ['Qd2', '準備長易位。'],
     ['Nc6', '出子並對 d4 施壓。'],
   ] },
-  { name: 'Slav Defense', zh: '斯拉夫防禦', side: 'b', moves: [
+  { name: 'Slav Defense', level: 2, zh: '斯拉夫防禦', side: 'b', moves: [
     ['d4', '白方佔中心。'],
     ['d5', '對等回應。'],
     ['c4', "Queen's Gambit。"],
@@ -5255,7 +5260,7 @@ const OPENINGS = [
     ['Bb4', 'Pin（牽制）c3 的馬。'],
     ['O-O', '白王安全。'],
   ] },
-  { name: 'Nimzo-Indian Defense', zh: '尼姆佐—印度防禦', side: 'b', moves: [
+  { name: 'Nimzo-Indian Defense', level: 3, zh: '尼姆佐—印度防禦', side: 'b', moves: [
     ['d4', '白方佔中心。'],
     ['Nf6', '阻止 e4。'],
     ['c4', '擴張空間。'],
@@ -5270,7 +5275,7 @@ const OPENINGS = [
     ['c5', '衝擊 d4。'],
     ['O-O', '白王安全。'],
   ] },
-  { name: 'Pirc Defense', zh: '皮爾茨防禦', side: 'b', moves: [
+  { name: 'Pirc Defense', level: 2, zh: '皮爾茨防禦', side: 'b', moves: [
     ['e4', '白方佔中心。'],
     ['d6', '控制 e5。'],
     ['d4', '雙兵中心。'],
@@ -5286,6 +5291,8 @@ const OPENINGS = [
   ] },
 ];
 
+const LEVELS = { 1: ['入門', 'lv1'], 2: ['中階', 'lv2'], 3: ['進階', 'lv3'] };
+
 const $ = (id) => document.getElementById(id);
 let opening = OPENINGS[0];
 let lines = [];        // 主線 + 各變化
@@ -5298,15 +5305,7 @@ let message = '';
 let hint = false;
 let timer = null;
 
-// 已完成的變化，格式是「開局|變化」
-let done = [];
-try {
-  done = JSON.parse(localStorage.getItem('lines-done'))
-    || (JSON.parse(localStorage.getItem('openings-done')) || []).map((name) => `${name}|主線`);
-} catch {}
-
 const linesOf = (o) => [{ name: '主線', moves: o.moves }, ...(VARIATIONS[o.name] || [])];
-const isDone = (o, l) => done.includes(`${o.name}|${l.name}`);
 const clean = (san) => san.replace(/[+#]/g, '');
 const pool = () => (choice < 0 ? lines : [lines[choice]]);
 // 和目前走法一致的線
@@ -5338,11 +5337,13 @@ function renderList() {
       const li = document.createElement('li');
       const btn = document.createElement('button');
       const head = document.createElement('b');
-      const all = linesOf(o);
-      const count = all.filter((l) => isDone(o, l)).length;
-      head.textContent = `${count === all.length ? '✅ ' : ''}${o.name}`;
+      const [label, cls] = LEVELS[o.level];
+      const tag = document.createElement('span');
+      tag.className = `level ${cls}`;
+      tag.textContent = label;
+      head.append(o.name, tag);
       const sub = document.createElement('small');
-      sub.textContent = `${o.zh}${o.easy ? ' · 新手友善' : ''} · 已練 ${count}/${all.length} 條`;
+      sub.textContent = `${o.zh} · ${linesOf(o).length} 條變化`;
       btn.append(head, sub);
       btn.onclick = () => open(o);
       li.append(btn);
@@ -5362,7 +5363,7 @@ function open(o) {
 }
 
 function fillSelect() {
-  const options = lines.map((l, i) => new Option(`${isDone(opening, l) ? '✅ ' : ''}${l.name}`, i));
+  const options = lines.map((l, i) => new Option(l.name, i));
   if (practice) options.unshift(new Option('🎲 隨機變化（對手自己選）', -1));
   $('learn-line').replaceChildren(...options);
   $('learn-line').value = choice;
@@ -5389,7 +5390,6 @@ function play(entry) {
   step++;
   message = '';
   hint = false;
-  if (!moreForMe()) finish();
   render();
   reply();
 }
@@ -5417,16 +5417,6 @@ function tap(square) {
   if (entry) return play(entry);
   message = `${move.san} 不在這課的走法裡，再試一次。`;
   render();
-}
-
-// 自己的手都走完的線就打勾
-function finish() {
-  for (const l of matching()) {
-    const complete = l.moves.every((_, i) => i < step || !isMine(i));
-    if (complete && !isDone(opening, l)) done.push(`${opening.name}|${l.name}`);
-  }
-  try { localStorage.setItem('lines-done', JSON.stringify(done)); } catch {}
-  fillSelect();
 }
 
 function render() {
